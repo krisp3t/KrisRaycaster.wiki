@@ -90,6 +90,8 @@ This would however mean manually setting up CubeMX project with configuring appr
 
 Event handlers would also be needed to be implemented manually. VSYNC display synchronization with DMA transfers needs to be handled with care. Also, what happens if framebuffer is not ready for transfer yet? We need to define and implement a strategy (TouchGFX just resends the old buffer) and figure out a way to measure dropped frames.
 
+![Screenshot 2024-09-06 111509](https://github.com/user-attachments/assets/acbaf577-ddcd-45f4-a88a-7c814a57a077)
+
 ***
 ## Resources
 - [TouchGFX: Basic Concepts -> Main Loop](https://support.touchgfx.com/docs/basic-concepts/rendering)
