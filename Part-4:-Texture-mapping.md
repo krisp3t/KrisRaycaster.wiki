@@ -27,3 +27,29 @@ touchgfx::Rect Raycaster::getMapRect(uint8_t cellType)
 		TEXTURE_SIDE};
 }
 ```
+
+### Scaling
+We cannot assume source (texture) and destination (part of framebuffer where we want to display texture) will be of same width and size. We need to apply scaling:
+```cpp
+void copySrcDestRect(
+                     const uint16_t *src, 
+                     uint16_t *dest, 
+                     Vec2 srcSize, 
+                     Vec2 destSize, 
+                     touchgfx::Rect srcRect, 
+                     touchgfx::Rect destRect
+)
+{
+    float scaleX = static_cast<float>(srcRect.width) / destRect.width;
+    float scaleY = static_cast<float>(srcRect.height) / destRect.height;
+    for (uint16_t destY = destRect.y; destY < destRect.y + destRect.height; destY++)
+    {
+        for (uint16_t destX = destRect.x; destX < destRect.x + destRect.width; destX++)
+        {
+            uint16_t srcX = static_cast<uint16_t>((destX - destRect.x) * scaleX) + srcRect.x;
+            uint16_t srcY = static_cast<uint16_t>((destY - destRect.y) * scaleY) + srcRect.y;
+            dest[destY * destSize.x + destX] = src[srcY * srcSize.x + srcX];
+        }
+    }
+}
+
