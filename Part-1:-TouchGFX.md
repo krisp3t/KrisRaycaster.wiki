@@ -51,6 +51,16 @@ player.y += 6 * (1/60) // Will move 6 * (1/60) * 60 = 6 units / second
 
 We are making an assumption that our framerate will stay fixed at 60 FPS, and thus I only implemented delta time multiplication on desktop platform. However, if proven problematic, we would need to activate one of the timers and access it with HAL to calculate time elapsed between frames, since TouchGFX does not have such a built-in function.
 
+```cpp
+void Raycaster::movePlayer(float speedMultiplier)
+{
+    // making assumption of fixed 60fps, otherwise need to multiply by delta time
+    constexpr float baseSpeed = 0.03f;
+    Vec2f newPos = { playerPos.x + Raycaster::dir.x * baseSpeed * speedMultiplier,
+                     playerPos.y + Raycaster::dir.y * baseSpeed * speedMultiplier };
+    // add collision detection - player can move only into empty space...
+```
+
 ### Dropped frames
 ![Long render time](https://support.touchgfx.com/img/basic-concepts/rendering/engine-cycle-1fb-long-render.webp)
 TouchGFX does however offer us a way to count the lost frames. This happens when rendering time is longer than display refresh time.
