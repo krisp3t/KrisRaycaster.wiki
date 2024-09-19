@@ -49,10 +49,29 @@ For every vertical stripe of the screen, we cast a ray (vector) starting at play
 
 However, there are two problems with this simple approach.
 
+### Fisheye effect
+By starting the ray vector from player position, side rays will be more distant than the middle rays and we get fisheye effect. (image by vinibiavatti1)
+![Fisheye](https://github.com/vinibiavatti1/RayCastingTutorial/raw/master/resources/fisheye%20ex.png?raw=true)
+
+We could apply correction to distorted distance by multiplying it by `cos(ray_angle - player_angle)`, but I've chosen another approach.
+
+Instead of casting rays from player position, we create a camera plane vector that is perpendicular to player direction vector. If they would be of equal length, we would have FOV 90. 2/3 means FOV 60, which is what we want.
+```cpp
+Vec2f Raycaster::playerPos = {2, 11};
+Vec2f Raycaster::dir = {0, -1};
+Vec2f Raycaster::cameraPlane = {0.66f, 0};
+```
+![Camera plane](https://lodev.org/cgtutor/images/raycastingcamera.gif)
+
+I find this approach more mathematically intuitive and we get rid of having to use trigonometric functions, which can prove faster.
+
+### Performance & accuracy
+
+
 ## Resources
 - [Lode's Computer Graphics Tutorial: Raycasting](https://lodev.org/cgtutor/raycasting.html)
 
-In-depth explanation of efficient DDA raycasting algorithm.
+In-depth explanation of efficient DDA raycasting algorithm. (Explanation images of grid taken from there)
 
 - [Super Fast Ray Casting in Tiled Worlds using DDA](https://www.youtube.com/watch?v=NbSee-XM7WA)
 
