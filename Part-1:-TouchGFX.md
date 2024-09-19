@@ -11,7 +11,8 @@ TouchGFX also takes care of writing interrupt handlers and invoking event handle
 ## Rendering Loop
 All main loops in renderers have a structure like:
 ```c
-while (true) {
+while (true) 
+{
     collect();    // Collect events from outside
     update();     // Update the application UI model
     render();     // Render new updated graphics to the framebuffer
@@ -31,14 +32,43 @@ In **wait** phase, we wait for the signal from the screen that it's ready for fr
 > Frames are rendered at a fixed rate. It is often beneficial for the application that frames are rendered at a fixed rate, as this makes it easier to create animations that lasts a specific time. For example, if you have a 60 Hz display, a two seconds animation should be programmed to complete in 120 frames.
 
 ### Delta time
-Delta time refers to time elapsed between two consecutive frames. Whenever we are making movements, animations, physics calculations and other actions that happen every frame, we must ensure that will happen at the same speed independent of framerate.
+Delta-time refers to the time elapsed between two consecutive frames. When handling movement, animations, physics, or any actions that occur each frame, we need to ensure they progress at the same speed regardless of the frame rate. To achieve this, we multiply these calculations by the delta-time, allowing them to adapt to the varying time between frames.
 
+For example, to move a player forward consistently across frames:
+```c
 ❌ Wrong:
+// 30 fps
+player.y += 0.10 // Will move 0.10 * 30 = 3 units / second
+// 60 fps
+player.y += 0.10 // Will move 0.10 * 60 = 6 units / second
+
 ✅ Correct:
+// 30 fps
+player.y += 6 * (1/30) // Will move 6 * (1/30) * 30 = 6 units / second
+// 60 fps
+player.y += 6 * (1/60) // Will move 6 * (1/60) * 60 = 6 units / second
+```
+
+We are making an assumption that our framerate will stay fixed at 60 FPS, and thus I only implemented delta time multiplication on desktop platform. However, if proven problematic, we would need to activate one of the timers and access it with HAL to calculate time elapsed between frames, since TouchGFX does not have such a built-in function.
 
 ### Dropped frames
+TouchGFX does however offer us a way to count the lost frames. This happens when rendering time is longer than display refresh time.
+```c
+ HAL::getInstance()->getLCDRefreshCount() // if > 1, frames are being dropped
+```
 
-## Alternatives
+I also used this function to display FPS and render time on screen. I used this table, which is not entirely accurate, but close enough:
+
+Dropped frames | FPS | Max rendering time
+-- | -- | --
+0 | 60 | 16.67 ms
+1 | 30 | 33.34 ms
+2 | 20 | 50.00 ms
+3 | 15 | 66.67 ms
+
+
+
+## Alternatives to TouchGFX
 The most barebones solution without any unnecessary overhead would certainly be to create a raw framebuffer (ideally double buffers) and manually synchronize transmitting data to the display.
 
 This would however mean manually setting up CubeMX project with configuring appropriate clock speeds, pins, display drivers and HAL and other hardware settings. It is very board-specific (thus non-portable) and requires lots of digging through reference manuals and trial-and-error, which is not beginner friendly.
@@ -48,3 +78,4 @@ Event handlers would also be needed to be implemented manually. VSYNC display sy
 ***
 ## Resources
 - [TouchGFX: Basic Concepts -> Main Loop](https://support.touchgfx.com/docs/basic-concepts/rendering)
+- [TouchGFX: Basic Concepts -> Performance](https://support.touchgfx.com/docs/basic-concepts/performance)
