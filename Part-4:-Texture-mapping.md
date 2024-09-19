@@ -14,7 +14,7 @@ const uint16_t* texData = (const uint16_t*)mapSource.getData();
 ```
 
 ## Use
-Getting the texture by its index can be done by:
+Getting the texture by its index can be done by figuring out x and y value from texture size and atlas stride:
 ```cpp
 touchgfx::Rect Raycaster::getMapRect(uint8_t cellType)
 {
