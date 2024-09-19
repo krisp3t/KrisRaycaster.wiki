@@ -53,3 +53,6 @@ void copySrcDestRect(
     }
 }
 
+## Displaying minimap
+We can now initialize and display minimap by iterating through our map array. We can get the texture of individual cell from texture atlas, which is then written in appropriate row and column in the map section of framebuffer.
+
