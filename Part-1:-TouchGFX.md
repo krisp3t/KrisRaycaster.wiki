@@ -84,3 +84,5 @@ Event handlers would also be needed to be implemented manually. VSYNC display sy
 ## Resources
 - [TouchGFX: Basic Concepts -> Main Loop](https://support.touchgfx.com/docs/basic-concepts/rendering)
 - [TouchGFX: Basic Concepts -> Performance](https://support.touchgfx.com/docs/basic-concepts/performance)
+
+TouchGFX has excellent documentation, recommended read.
