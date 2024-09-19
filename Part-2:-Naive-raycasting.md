@@ -13,6 +13,10 @@ The player cannot look up or down or only in limited angles with shearing distor
 ## Map
 We define the map as an array, which we can imagine as a 2D grid.
 
+Preview (we will create such minimap later):
+
+![Map preview](https://i.ibb.co/dpNJ9VN/Screenshot-2024-09-19-130449.png)
+
 Warning: The outer edge of the map must be surrounded by walls, otherwise ray will never collide and you will have to define some upper bound manually.
 ```c
 // uint8_t[]
@@ -33,9 +37,12 @@ Warning: The outer edge of the map must be surrounded by walls, otherwise ray wi
 03 34 .. .. .. .. .. .. .. .. .. .. .. .. .. 24
 15 15 15 75 15 15 15 15 75 75 75 15 15 15 75 75
 ```
-Values '..' are transformed into '00' at reading and represent empty space.
+Values '..' are transformed into '00' at reading and represent empty space. (This is just for easier editing, because it's easier to see where the empty spaces lie that way.)
 
 Values from '01'-'FF' represent walls. Different values mean different textures applied to the wall.
+
+## Naive approach to casting rays
+
 
 ## Resources
 - [Lode's Computer Graphics Tutorial: Raycasting](https://lodev.org/cgtutor/raycasting.html)
@@ -44,5 +51,6 @@ In-depth explanation of efficient DDA raycasting algorithm.
 
 - [Super Fast Ray Casting in Tiled Worlds using DDA](https://www.youtube.com/watch?v=NbSee-XM7WA)
 
-- [tinyraycaster](https://github.com/ssloy/tinyraycaster/wiki)
+- [ssloy/tinyraycaster](https://github.com/ssloy/tinyraycaster/wiki)
 - [Ray casting in early computer games](https://en.wikipedia.org/wiki/Ray_casting#Ray_casting_in_early_computer_games)
+- [vinibiavatti1/RayCastingTutorial](https://github.com/vinibiavatti1/RayCastingTutorial)
