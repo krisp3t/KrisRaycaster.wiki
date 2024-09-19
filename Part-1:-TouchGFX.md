@@ -19,10 +19,24 @@ while (true) {
 }
 ```
 In **collect** phase, TouchGFX connects click, drag and gesture touch events and exposes them to input handlers, which we can later override with custom methods.
+
 In **update** phase, we will move the player based on received touch events. We will also recalculate all the pixels of the first-person view.
 
-### Delta-time
+In **render** phase, we invalidate the pixels of game view - we flag them to the TouchGFX Engine that they need to be redrawn. Those pixels from our framebuffer will be scheduled to be sent to display.
 
+In **wait** phase, we wait for the signal from the screen that it's ready for framebuffer transmission. This will happen at a fixed rate (usually 60Hz).
+
+> The rendering is synchronized with the display. As mentioned above some displays requires that the framebuffer is transmitted repeatedly. While this transmission is ongoing, it is not advisable to render arbitrarily to the framebuffer. The graphics engine therefore waits for a short time after the transmission is started before starting the rendering. Other displays send a signal to the microcontroller when the framebuffer should be transmitted. The graphics engine waits for that signal.
+
+> Frames are rendered at a fixed rate. It is often beneficial for the application that frames are rendered at a fixed rate, as this makes it easier to create animations that lasts a specific time. For example, if you have a 60 Hz display, a two seconds animation should be programmed to complete in 120 frames.
+
+### Delta time
+Delta time refers to time elapsed between two consecutive frames. Whenever we are making movements, animations, physics calculations and other actions that happen every frame, we must ensure that will happen at the same speed independent of framerate.
+
+❌ Wrong:
+✅ Correct:
+
+### Dropped frames
 
 ## Alternatives
 The most barebones solution without any unnecessary overhead would certainly be to create a raw framebuffer (ideally double buffers) and manually synchronize transmitting data to the display.
