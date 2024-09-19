@@ -5,13 +5,13 @@ Raycasting is a efficient rendering technique to create an illusion of a 3D worl
 
 These were the days before graphics cards - everything was software rendered, blitting pixel by pixel without much parallelism. True software 3D rendering is very slow, but raycasting could work on computers slower than our STM32. 
 
-The idea is to cast a ray for every vertical slice of the screen until it hits a solid object. Based on the distance from player's eyes to collision, we can calculate object height to create an illusion of perspective, in which objects farther away appear smaller.
+The idea is to cast a ray for every vertical slice of the screen until it hits a solid object. Based on the distance from player's eyes to collision, we can calculate object height to create an illusion of perspective, in which objects further away appear smaller.
 
 ### Limitations
 The player cannot look up or down or only in limited angles with shearing distortion.
 
 ## Map
-We define the map as an array, which we can imagine as a 2D grid.
+We define the map as an array, which we can imagine as a 2D grid. In our example, the map grid is size 16x16. It can be whatever integer size, but we make an assumption that grid will be square.
 
 Preview (we will create such minimap later):
 
@@ -42,7 +42,12 @@ Values '..' are transformed into '00' at reading and represent empty space. (Thi
 Values from '01'-'FF' represent walls. Different values mean different textures applied to the wall.
 
 ## Naive approach to casting rays
+For every vertical stripe of the screen, we cast a ray (vector) starting at player location (`float` within bounds of the map) in the direction of the player's looking direction. We move the ray forward in small increments until we hit a wall. Calculate the distance of the vector to determine height of wall on the screen (how many pixels). The closer the wall, the bigger it's on screen, the further, the smaller.
 
+![Raycast grid](https://lodev.org/cgtutor/images/raycastgrid.gif)
+![Raycast grid](https://lodev.org/cgtutor/images/raycastmiss2.gif)
+
+However, there are two problems with this simple approach.
 
 ## Resources
 - [Lode's Computer Graphics Tutorial: Raycasting](https://lodev.org/cgtutor/raycasting.html)
