@@ -41,6 +41,38 @@ Values '..' are transformed into '00' at reading and represent empty space. (Thi
 
 Values from '01'-'FF' represent walls. Different values mean different textures applied to the wall.
 
+## Drawing floor and ceiling
+Texture mapping floor and ceiling is quite complicated and more performance intensive, so I've decided to simply draw horizontal lines with linearly interpolating starting and ending color, which still gives a nice visual result. On top of these walls will be drawn later.
+
+```cpp
+void Raycaster::drawHLines(uint16_t* fb, uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint16_t fromColor, uint16_t toColor)
+{
+    // Assert arguments are valid...
+
+    // Assuming RGB565 format
+    uint8_t fromR = (fromColor >> 11) & 0x1F; 
+    uint8_t fromG = (fromColor >> 5) & 0x3F;
+    uint8_t fromB = fromColor & 0x1F;
+
+    uint8_t toR = (toColor >> 11) & 0x1F;
+    uint8_t toG = (toColor >> 5) & 0x3F;
+    uint8_t toB = toColor & 0x1F;
+  
+    for (uint16_t i = 0; i < height; i++) {
+        float t = static_cast<float>(i) / (height - 1);
+        uint8_t r = static_cast<int>(fromR + t * (toR - fromR));
+        uint8_t g = static_cast<int>(fromG + t * (toG - fromG));
+        uint8_t b = static_cast<int>(fromB + t * (toB - fromB));
+        uint16_t interpolatedColor = (r << 11) | (g << 5) | b;
+	for (uint16_t j = 0; j < width; j++) {
+            fb[SCREEN_WIDTH * (y + i) + x + j] = interpolatedColor;
+	}
+    }
+}
+```
+
+![Ceiling, floor](https://i.ibb.co/Sf6sfXx/Screenshot-2024-09-19-143332.png)
+
 ## Naive approach to casting rays
 For every vertical stripe of the screen, we cast a ray (vector) starting at player location (`float` within bounds of the map) in the direction of the player's looking direction. We move the ray forward in small increments until we hit a wall. Calculate the distance of the vector to determine height of wall on the screen (how many pixels). The closer the wall, the bigger it's on screen, the further, the smaller.
 
