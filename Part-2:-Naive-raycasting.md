@@ -12,6 +12,8 @@ The player cannot look up or down or only in limited angles with shearing distor
 
 ## Map
 We define the map as an array, which we can imagine as a 2D grid.
+
+Warning: The outer edge of the map must be surrounded by walls, otherwise ray will never collide and you will have to define some upper bound manually.
 ```c
 // uint8_t[]
 08 08 E1 E1 08 08 75 08 08 08 75 75 08 08 E1 08
@@ -33,7 +35,7 @@ We define the map as an array, which we can imagine as a 2D grid.
 ```
 Values '..' are transformed into '00' at reading and represent empty space.
 
-Values from 01-FF represent walls. Different values mean different textures applied to the wall.
+Values from '01'-'FF' represent walls. Different values mean different textures applied to the wall.
 
 ## Resources
 - [Lode's Computer Graphics Tutorial: Raycasting](https://lodev.org/cgtutor/raycasting.html)
