@@ -52,9 +52,14 @@ player.y += 6 * (1/60) // Will move 6 * (1/60) * 60 = 6 units / second
 We are making an assumption that our framerate will stay fixed at 60 FPS, and thus I only implemented delta time multiplication on desktop platform. However, if proven problematic, we would need to activate one of the timers and access it with HAL to calculate time elapsed between frames, since TouchGFX does not have such a built-in function.
 
 ### Dropped frames
+![Long render time](https://support.touchgfx.com/img/basic-concepts/rendering/engine-cycle-1fb-long-render.webp)
 TouchGFX does however offer us a way to count the lost frames. This happens when rendering time is longer than display refresh time.
 ```c
  HAL::getInstance()->getLCDRefreshCount() // if > 1, frames are being dropped
+```
+We can compensate for lost frames either by waiting it out (artificially extending animation duration) or skipping some frames (accurate, but choppy).
+```c
+void setFrameRateCompensation(bool enabled)
 ```
 
 I also used this function to display FPS and render time on screen. I used this table, which is not entirely accurate, but close enough:
