@@ -66,10 +66,10 @@ I also used this function to display FPS and render time on screen. I used this 
 
 Dropped frames | FPS | Max rendering time
 -- | -- | --
-0 | 60 | 16.67 ms
-1 | 30 | 33.34 ms
-2 | 20 | 50.00 ms
-3 | 15 | 66.67 ms
+0 |  60 | 16.67 ms
+1 |  30 | 33.34 ms
+2 | 20 | 50.00 ms
+3 | 15 | 66.67 ms
 
 
 
