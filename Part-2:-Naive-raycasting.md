@@ -8,7 +8,7 @@ These were the days before graphics cards - everything was software rendered, bl
 The idea is to cast a ray for every vertical slice of the screen until it hits a solid object. Based on the distance from player's eyes to collision, we can calculate object height to create an illusion of perspective, in which objects further away appear smaller.
 
 ### Limitations
-The player cannot look up or down or only in limited angles with shearing distortion.
+The player cannot look up or down. (In some games that was possible only in limited angles with shearing distortion.)
 
 ## Map
 We define the map as an array, which we can imagine as a 2D grid. In our example, the map grid is size 16x16. It can be whatever integer size, but we make an assumption that grid will be square.
@@ -50,8 +50,8 @@ For every vertical stripe of the screen, we cast a ray (vector) starting at play
 However, there are two problems with this simple approach.
 
 ### Fisheye effect
-By starting the ray vector from player position, side rays will be more distant than the middle rays and we get fisheye effect. (image by vinibiavatti1)
-![Fisheye](https://github.com/vinibiavatti1/RayCastingTutorial/raw/master/resources/fisheye%20ex.png?raw=true)
+By starting the ray vector from player position, side rays will be more distant than the middle rays and we get fisheye effect. 
+![Fisheye](https://github.com/vinibiavatti1/RayCastingTutorial/raw/master/resources/fisheye%20ex.png?raw=true) (image by vinibiavatti1)
 
 We could apply correction to distorted distance by multiplying it by `cos(ray_angle - player_angle)`, but I've chosen another approach.
 
@@ -66,7 +66,11 @@ Vec2f Raycaster::cameraPlane = {0.66f, 0};
 I find this approach more mathematically intuitive and we get rid of having to use trigonometric functions, which can prove faster.
 
 ### Performance & accuracy
+The problem with adding a constant value to the ray each step until we hit a wall is that takes a lot of calculations - tens or hundreds for every screen column. We could try lowering constant value, but that quickly induces visual artifacts and even worse - we can end up missing a wall altogether!
 
+![Missing wall](https://lodev.org/cgtutor/images/raycastmiss.gif)
+
+In Part 3, we will use DDA algorithm, which moves by a whole tile at a time, making it orders of magnitude faster. Not only that, it is always correct and never misses a wall.
 
 ## Resources
 - [Lode's Computer Graphics Tutorial: Raycasting](https://lodev.org/cgtutor/raycasting.html)
