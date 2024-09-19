@@ -3,7 +3,7 @@ Raycasting is a efficient rendering technique to create an illusion of a 3D worl
 
 ![wolfenstein](https://lodev.org/cgtutor/images/wolf3d.jpg)
 
-These were the days before graphics cards - everything was software rendered, blitting pixel by pixel without much parallelism.
+These were the days before graphics cards - everything was software rendered, blitting pixel by pixel without much parallelism. True software 3D rendering is very slow, but raycasting could work on computers slower than our STM32. 
 
 The idea is to cast a ray for every vertical slice of the screen until it hits a solid object. Based on the distance from player's eyes to collision, we can calculate object height to create an illusion of perspective, in which objects farther away appear smaller.
 
