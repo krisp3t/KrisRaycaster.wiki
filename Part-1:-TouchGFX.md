@@ -96,5 +96,7 @@ Event handlers would also be needed to be implemented manually. VSYNC display sy
 ## Resources
 - [TouchGFX: Basic Concepts -> Main Loop](https://support.touchgfx.com/docs/basic-concepts/rendering)
 - [TouchGFX: Basic Concepts -> Performance](https://support.touchgfx.com/docs/basic-concepts/performance)
+- [Introduction to LCD-TFT display controller (LTDC) on STM32 MCUs
+](https://www.st.com/resource/en/application_note/an4861-introduction-to-lcdtft-display-controller-ltdc-on-stm32-mcus-stmicroelectronics.pdf)
 
 TouchGFX has excellent documentation, recommended read.
