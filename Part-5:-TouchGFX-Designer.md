@@ -44,6 +44,7 @@ Application::setDebugPrinter(&lcd16DebugPrinter);
 
 ## Screen
 A screen in TouchGFX is a logical grouping of UI elements and their associated business logic. We will only need one - `GameScreen`.
+
 ![Screenshot 2024-09-19 130407](https://github.com/user-attachments/assets/11a4b902-f356-4496-87ec-af4e095ffe77)
 
 ### Initialization
@@ -94,6 +95,35 @@ playerIndicator = touchgfx::Box(10, 10, 0xFF0000, 255);
 playerIndicator.setXY(0, 0);
 add(playerIndicator);
 ```
+The minimap will always stay fixed, the only dynamic thing is a red square represeting current player position on the map.
+
+### Rendering
+TouchGFX provides us with a `handleTickEvent` event handler, which is called in every frame, synchronized with clock cycle of the display.
+
+Every frame, we will re-render first-person raycasting view, player position on the map and the FPS label.
+```cpp
+void GameScreenView::handleTickEvent()
+{
+    uint8_t *gameFb = Bitmap::dynamicBitmapGetAddress(gameBmpId);
+    Raycaster::movePlayer(static_cast<float>(playerDir));
+    Raycaster::render(gameFb);
+
+    const Rect& playerRect = playerIndicator.getRect();
+    Rect mapRect = Rect(playerRect.x, playerRect.y, playerRect.width, playerRect.height);
+    mapImg.invalidateRect(mapRect);
+    Vec2 boxPx = Raycaster::playerPos.toScreenSpace();
+    playerIndicator.setXY(boxPx.x - playerRect.width / 2, boxPx.y - playerRect.width / 2);
+    playerIndicator.invalidateContent();
+    gameImg.invalidate();
+
+    short fps = 60 / HAL::getInstance()->getLCDRefreshCount();
+    short ms = static_cast<short>(round((1000.0f / fps)));
+    snprintf(debugStringBuffer, sizeof(debugStringBuffer), "%d fps (%d ms)", fps, ms);
+    Application::getDebugPrinter()->setString(debugStringBuffer);
+    Application::invalidateDebugRegion();
+}
+```
+TouchGFX by default only re-renders the areas which need to be updated. To request a redraw, we must call `.invalidate()` upon widgets.
 
 ## Running simulator
 To avoid having to flash the memory each time we compile the application, which is slow and wears down embedded flash, we can use the simulator provided by TouchGFX Designer. Click the middle button to open it.
@@ -116,3 +146,4 @@ Press the rightmost button to flash program to embedded memory. If you have a di
 - [TouchGFX -> Code Structure](https://support.touchgfx.com/docs/development/ui-development/software-architecture/code-structure)
 - [TouchGFX -> Dynamic bitmaps](https://support.touchgfx.com/docs/development/ui-development/touchgfx-engine-features/dynamic-bitmaps)
 - [TouchGFX -> Debugging](https://support.touchgfx.com/docs/development/ui-development/working-with-touchgfx/debugging)
+- [TouchGFX -> Simulator](https://support.touchgfx.com/docs/development/ui-development/working-with-touchgfx/simulator)
