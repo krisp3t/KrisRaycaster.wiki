@@ -29,13 +29,53 @@ bool isHitVertical = false;
 ```
 We will not use the distance of this ray vector in our algorithm, we only care about its direction. However, we will define **`deltaFactor`**. `deltaFactor.x` tells us the scalar by which we have to scale rayDir that its x-component will be 1 (since we will move by 1 tile horizontally at a time), Similarly, `deltaFactor.y` scales rayDir so that its y-component becomes 1 to help us move vertically one tile at a time.
 
+We will not use any absolute vector magnitudes, we really only need to know the (relative) scaling factors.
+
 ![Vector dx dy](https://www.physicsthisweek.com/wp-content/uploads/2017/03/Vector-Course-Image-1.svg)
 ```cpp
 Vec2f deltaFactor = { std::abs(1.0f / rayDir.x), std::abs(1.0f / rayDir.y) };
 ```
 
-Now, we need to figure out how much we need to travel from player position to first horizontal edge and first vertical edge.
+Now, we need to figure out by what scalar factor we need to travel along ray direction from player position to first horizontal edge and first vertical edge.
+```cpp
+Vec2f sideDist = {};
+sideDist.x = rayDir.x > 0 ? (tile.x - playerPos.x + 1.0f) * deltaFactor.x : (playerPos.x - tile.x) * deltaFactor.x;
+sideDist.y = rayDir.y > 0 ? (tile.y - playerPos.y + 1.0f) * deltaFactor.y : (playerPos.y - tile.y) * deltaFactor.y;
+```
 
+Now our DDA algorithm has all the information it needs that we can take one step at a time until we hit a wall. We are going to continuously move horizontally and vertically (whichever has overall shorter ray scaling factor will be the next step).
+```cpp
+Vec2f totalDist = sideDist;
+while (true)
+{
+    assert(tile.x >= 0 && tile.x < mapSize && tile.y >= 0 && tile.y < mapSize && "Map layout must be closed off at edges!");
+    if (totalDist.x < totalDist.y)
+    {
+        totalDist.x += deltaFactor.x;
+        tile.x += step.x;
+        isHitVertical = false;
+    }
+    else
+    {
+        totalDist.y += deltaFactor.y;
+        tile.y += step.y;
+        isHitVertical = true;
+    }
+    wallType = MAP[tile.x + tile.y * MAP_SIDE];
+    if (wallType != 0)
+    {
+        break;
+    }
+}
+```
+
+While loop will break when we find collision. We will subtract one tile, because collision actually happens at the edge of the wall (position + size of tile).
+```cpp
+float distance = isHitVertical ? totalDist.y - deltaFactor.y : totalDist.x - deltaFactor.x;
+int16_t wallHeight = static_cast<int>(floor(SCREEN_HEIGHT / fmax(distance, 1.0)));
+float collisionAt = isHitVertical ? playerPos.x + rayDir.x * distance : playerPos.y + rayDir.y * distance;
+collisionAt = collisionAt - floor(collisionAt); // [0.0f, 1.0f]
+```
 
 
 ## Resources
