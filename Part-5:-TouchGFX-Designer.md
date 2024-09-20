@@ -34,6 +34,13 @@ The constants `KrisRaycaster::SCREEN_WIDTH` and `KrisRaycaster::SCREEN_HEIGHT` a
 This is the only dynamic memory allocation we will be performing in this application. TouchGFX by design is statically allocated in memory, so if the app runs on startup, it will be guaranteed to be always able to fit into memory.
 
 ### Debug printer
+We will use the debug printer to display FPS and frametime on the display.
+```cpp
+lcd16DebugPrinter.setColor(0xffffff);
+lcd16DebugPrinter.setPosition(KrisRaycaster::SCREEN_WIDTH + 10, 10, 240, 40);
+lcd16DebugPrinter.setScale(3);
+Application::setDebugPrinter(&lcd16DebugPrinter);
+```
 
 ## Screen
 ![Screenshot 2024-09-19 130407](https://github.com/user-attachments/assets/11a4b902-f356-4496-87ec-af4e095ffe77)
@@ -56,3 +63,4 @@ Press the rightmost button to flash program to embedded memory. If you have a di
 ## Resources
 - [TouchGFX -> Code Structure](https://support.touchgfx.com/docs/development/ui-development/software-architecture/code-structure)
 - [TouchGFX -> Dynamic bitmaps](https://support.touchgfx.com/docs/development/ui-development/touchgfx-engine-features/dynamic-bitmaps)
+- [TouchGFX -> Debugging](https://support.touchgfx.com/docs/development/ui-development/working-with-touchgfx/debugging)
