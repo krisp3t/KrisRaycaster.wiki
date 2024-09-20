@@ -96,6 +96,26 @@ drawVLine(
 ```
 
 ## Drawing walls
+From here, drawing vertical lines is very straighforward. We just need to get appropriate wall texture from texture atlas and scale it, which will be explained in Part 4.
+```cpp
+void Raycaster::drawVLine(const uint16_t* texFb, uint16_t* fb, touchgfx::Rect destRect, uint8_t wallType, float collisionAt, float brightness)
+{
+    assert(texFb != nullptr && fb != nullptr && "Invalid src/dest buffer");
+    assert(destRect.x < SCREEN_WIDTH && "Invalid coordinates");
+    assert(destRect.y + destRect.height <= SCREEN_HEIGHT && destRect.height > 0 && "Invalid height");
+    auto texRect = getMapRect(wallType);
+    texRect.x += static_cast<int>(collisionAt * texRect.width);
+    Picture::copySrcDestRect(
+	        texFb,
+		fb,
+		Vec2{TEXTURE_ATLAS_SIDE, TEXTURE_ATLAS_SIDE},
+		Vec2{SCREEN_WIDTH, SCREEN_HEIGHT},
+		texRect,
+		destRect,
+                brightness
+    );
+}
+```
 
 ## Resources
 - [Lode's Computer Graphics Tutorial: Raycasting](https://lodev.org/cgtutor/raycasting.html)
