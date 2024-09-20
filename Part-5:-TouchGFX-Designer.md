@@ -6,7 +6,28 @@ TouchGFX applications are modeled after Model-View-Presenter design pattern.
 
 TouchGFX Designer (re)generates code that provides base classes. User classes are derived from these base classes and implement the graphical interface and business logic. We may only edit the code in `/TouchGFX/gui/` and provide needed assets in `/TouchGFX/assets/`, since these are guaranteed to never be overwritten.
 
+## Frontend Application
+`FrontendApplication.cpp` is the entry point to our graphical application. We will implement initialization of dynamic bitmap cache and debug printer in it.
 
+### Dynamic bitmaps
+```cpp
+constexpr short bitmapCount = 2;
+constexpr short overhead = (sizeof(Bitmap) + sizeof(Bitmap::BitmapData) + sizeof(Bitmap::CacheTableEntry) + sizeof(Bitmap::DynamicBitmapData)) * bitmapCount;
+constexpr uint32_t cacheSize =
+    KrisRaycaster::SCREEN_WIDTH * 
+    KrisRaycaster::SCREEN_HEIGHT * 
+    sizeof(uint16_t) * 
+    bitmapCount + 
+    overhead;
+uint16_t *const cacheAddr = static_cast<uint16_t*>(malloc(cacheSize));
+Bitmap::setCache(cacheAddr, cacheSize, bitmapCount);
+```
+
+This is the only dynamic memory allocation we will be performing in this application. TouchGFX by design is statically allocated in memory, so if the app runs on startup, it will be guaranteed to be always able to fit into memory.
+
+### Debug printer
+
+## Screen
 ![Screenshot 2024-09-19 130407](https://github.com/user-attachments/assets/11a4b902-f356-4496-87ec-af4e095ffe77)
 
 ## Running simulator
