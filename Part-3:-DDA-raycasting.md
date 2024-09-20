@@ -76,7 +76,26 @@ int16_t wallHeight = static_cast<int>(floor(SCREEN_HEIGHT / fmax(distance, 1.0))
 float collisionAt = isHitVertical ? playerPos.x + rayDir.x * distance : playerPos.y + rayDir.y * distance;
 collisionAt = collisionAt - floor(collisionAt); // [0.0f, 1.0f]
 ```
+From distance we can also calculate brightness factor. At distance 1 it will be maximum (1.0), across whole map it will be almost completely dark (~0.0).
 
+```cpp
+float brightness = (((mapSize + 1) - distance) / mapSize) * (((mapSize + 1) - distance) / mapSize);
+```
+
+Now we are ready to call our function `drawVLine` to draw a vertical line representing slice of the wall.
+```cpp
+int16_t rectY = SCREEN_HEIGHT / 2 - wallHeight / 2;
+drawVLine(
+    texData,
+    fb, 
+    touchgfx::Rect{ screenCol, rectY, 1, wallHeight },
+    wallType,
+    collisionAt,
+    brightness
+);
+```
+
+## Drawing walls
 
 ## Resources
 - [Lode's Computer Graphics Tutorial: Raycasting](https://lodev.org/cgtutor/raycasting.html)
