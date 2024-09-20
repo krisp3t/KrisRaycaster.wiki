@@ -10,6 +10,12 @@ TouchGFX Designer (re)generates code that provides base classes. User classes ar
 `FrontendApplication.cpp` is the entry point to our graphical application. We will implement initialization of dynamic bitmap cache and debug printer in it.
 
 ### Dynamic bitmaps
+**Dynamic bitmaps** are a way to create and write to a bitmap at runtime in TouchGFX. Its pixel memory is allocated from the bitmap cache, which we must first initialize.
+
+**Static bitmaps** on the other hand are compiled into the application and must be available at compile time. We did this with texture atlas in Part 4.
+
+We will need two dynamic bitmaps - one for the minimap, one for the raycasting algorithm.
+
 ```cpp
 constexpr short bitmapCount = 2;
 constexpr short overhead = (sizeof(Bitmap) + sizeof(Bitmap::BitmapData) + sizeof(Bitmap::CacheTableEntry) + sizeof(Bitmap::DynamicBitmapData)) * bitmapCount;
@@ -22,6 +28,8 @@ constexpr uint32_t cacheSize =
 uint16_t *const cacheAddr = static_cast<uint16_t*>(malloc(cacheSize));
 Bitmap::setCache(cacheAddr, cacheSize, bitmapCount);
 ```
+
+The constants `KrisRaycaster::SCREEN_WIDTH` and `KrisRaycaster::SCREEN_HEIGHT` are set to be one half of the screen (left half is minimap, right half is first-person game view.)
 
 This is the only dynamic memory allocation we will be performing in this application. TouchGFX by design is statically allocated in memory, so if the app runs on startup, it will be guaranteed to be always able to fit into memory.
 
@@ -47,3 +55,4 @@ Press the rightmost button to flash program to embedded memory. If you have a di
 
 ## Resources
 - [TouchGFX -> Code Structure](https://support.touchgfx.com/docs/development/ui-development/software-architecture/code-structure)
+- [TouchGFX -> Dynamic bitmaps](https://support.touchgfx.com/docs/development/ui-development/touchgfx-engine-features/dynamic-bitmaps)
