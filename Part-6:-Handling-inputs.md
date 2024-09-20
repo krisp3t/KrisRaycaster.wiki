@@ -16,7 +16,7 @@ void GameScreenView::handleClickEvent(const ClickEvent& event)
     if (event.getType() == ClickEvent::RELEASED)
     {
         touchgfx_printf("Click event released\n");
-		previousTouchPos = { 0, 0 };
+	previousTouchPos = { 0, 0 };
         playerDir = PlayerDirection::STOPPED;
     }
 }
