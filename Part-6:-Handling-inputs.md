@@ -58,3 +58,6 @@ We can also implement deadzone so that the application will not react to very sl
         playerDir = delta.y > 0 ? PlayerDirection::FORWARDS : PlayerDirection::BACKWARDS;
     }
 ```
+
+# Resources
+- [TouchGFX -> Events](https://support.touchgfx.com/docs/api/classes/classtouchgfx_1_1_event)
